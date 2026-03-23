@@ -17,7 +17,7 @@
     function calcularIMC() {
       const peso = parseFloat(document.getElementById('peso').value);
       const altura = parseFloat(document.getElementById('altura').value);
-      const imc = peso / (altura * altura);
+      const imc = peso / altura; // BUG: fórmula errada
       let classificacao = '';
 
       if (imc < 18.5) classificacao = 'Abaixo do peso';
@@ -26,7 +26,7 @@
       else classificacao = 'Obesidade';
 
       document.getElementById('resultado').textContent =
-        'Seu IMC é ' + imc.toFixed(2) + ' — ' + classificacao;
+        'Seu IMC é ' + imc.toFixed(2) + ' - ' + classificacao;
     }
   </script>
 </body>
